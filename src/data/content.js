@@ -7,6 +7,18 @@ export const landmarks = [
       'A monumental stone basilica and enduring symbol of Taal, known for its grand Baroque facade and sweeping views of the town.',
     image:
       'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Minor_Basilica_of_Saint_Martin_of_Tours_or_Taal_Basilica_85M7772.jpg/3840px-Minor_Basilica_of_Saint_Martin_of_Tours_or_Taal_Basilica_85M7772.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=thumbnail',
+    gallery: [
+      {
+        src: '/basilica-interior.png',
+        alt: 'Interior nave and altar of the Basilica of St. Martin de Tours',
+        label: 'Basilica interior',
+      },
+      {
+        src: '/basilica-side-angle.png',
+        alt: 'Side-angle exterior view of the Basilica of St. Martin de Tours',
+        label: 'Side-angle view',
+      },
+    ],
   },
   {
     name: 'Marcela Agoncillo Museum',
@@ -45,5 +57,12 @@ export const festivals = [
     description:
       'The town honors its patron saint through devotion, processions, music, and communal gatherings.',
     image: '/feast-of-st-martin.png',
+  },
+  {
+    name: 'Feast & Fluvial Procession of Our Lady of Caysasay',
+    month: 'December',
+    description:
+      'A December celebration honoring Our Lady of Caysasay with a fluvial procession and community devotion.',
+    image: '/caysasay-fluvial-procession.png',
   },
 ];

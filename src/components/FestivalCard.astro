@@ -2,7 +2,7 @@
 const { festival, index } = Astro.props;
 ---
 
-<article class:list={['festival-card reveal', { 'has-image': festival.image }]}>
+<article class:list={['festival-card', { 'has-image': festival.image }]}>
   {festival.image && (
     <img
       class="festival-card-image"
@@ -11,13 +11,17 @@ const { festival, index } = Astro.props;
       loading="lazy"
     />
   )}
-  <span class="festival-index">0{index + 1}</span>
-  <p class="festival-month">{festival.month}</p>
-  <h2>{festival.name}</h2>
-  <p>{festival.description}</p>
-  {festival.imageSource && (
-    <a class="festival-image-credit" href={festival.imageSource} target="_blank" rel="noreferrer">
-      Photo source ↗
-    </a>
-  )}
+  <div class="festival-card-copy">
+    <div class="festival-card-meta">
+      <span class="festival-index">0{index + 1}</span>
+      <span class="festival-month">{festival.month}</span>
+    </div>
+    <h2>{festival.name}</h2>
+    <p class="festival-description">{festival.description}</p>
+    {festival.imageSource && (
+      <a class="festival-image-credit" href={festival.imageSource} target="_blank" rel="noreferrer">
+        Photo source ↗
+      </a>
+    )}
+  </div>
 </article>

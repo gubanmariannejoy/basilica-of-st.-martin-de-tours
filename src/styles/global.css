@@ -182,7 +182,30 @@ img { display: block; width: 100%; }
 .landmark-card { background: var(--paper); }
 .landmark-image { position: relative; height: 330px; overflow: hidden; }
 .landmark-image img { height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-.landmark-card:hover .landmark-image img { transform: scale(1.04); }
+.landmark-card:hover .landmark-image-main { transform: scale(1.04); }
+.landmark-image.has-gallery {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--paper);
+}
+.landmark-image.has-gallery > .landmark-image-main { grid-row: 1 / -1; width: 100%; }
+.landmark-image-extra { position: relative; min-width: 0; min-height: 0; margin: 0; overflow: hidden; background: var(--cream); }
+.landmark-image-extra img { display: block; width: 100%; height: 100%; object-fit: cover; transition: none; }
+.landmark-image.has-gallery .landmark-number { right: auto; left: 14px; }
+.landmark-image-extra figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 8px 10px;
+  background: rgba(27, 27, 25, 0.76);
+  color: white;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
 .landmark-number {
   position: absolute;
   right: 14px;
@@ -250,24 +273,26 @@ img { display: block; width: 100%; }
 .landmarks-list .landmark-card:first-child .landmark-copy { display: flex; flex-direction: column; justify-content: center; }
 .landmarks-list .landmark-card:nth-child(2), .landmarks-list .landmark-card:nth-child(3) { min-width: 0; }
 
-.festival-calendar { display: grid; grid-template-columns: repeat(2, 1fr); padding: 70px 9%; }
+.festival-calendar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 70px 9%; }
 .festival-card {
-  min-height: 330px;
-  display: grid;
-  grid-template-columns: 60px 1fr;
-  align-content: start;
-  padding: 36px;
-  border-top: 1px solid var(--line);
-  border-right: 1px solid var(--line);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--paper);
 }
-.festival-card-image { grid-column: 1 / -1; width: 100%; height: 220px; margin-bottom: 22px; background: var(--paper); object-fit: contain; }
-.festival-card.has-image .festival-index { grid-row: 2 / 5; }
-.festival-card:nth-child(even) { border-right: 0; }
-.festival-index { grid-row: 1 / 4; color: var(--red); font-size: 12px; }
-.festival-month { margin: 0 0 42px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
-.festival-card h2 { margin: 0 0 18px; font-family: Georgia, serif; font-size: 39px; }
-.festival-card > p:not(.festival-month) { max-width: 420px; margin: 0; line-height: 1.7; }
-.festival-image-credit { grid-column: 2; justify-self: start; margin-top: 20px; color: var(--red); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; }
+@media (prefers-reduced-motion: no-preference) {
+  .festival-card { transition: border-color 220ms ease, box-shadow 220ms ease; }
+  .festival-card:hover { border-color: var(--red); box-shadow: 0 14px 32px rgba(28, 25, 20, 0.12); }
+}
+.festival-card-image { display: block; width: 100%; height: 220px; background: var(--cream); border-bottom: 1px solid var(--line); object-fit: contain; }
+.festival-card-copy { flex: 1; display: flex; flex-direction: column; padding: 28px; }
+.festival-card-meta { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+.festival-index { color: var(--red); font-size: 12px; }
+.festival-month { margin: 0; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; }
+.festival-card h2 { margin: 0 0 18px; font-family: Georgia, serif; font-size: clamp(27px, 2.2vw, 36px); line-height: 1.08; }
+.festival-description { margin: 0; line-height: 1.7; }
+.festival-image-credit { align-self: flex-start; margin-top: auto; padding-top: 22px; color: var(--red); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; }
 .etiquette {
   margin: 20px 9% 100px;
   padding: 60px;
@@ -373,8 +398,8 @@ img { display: block; width: 100%; }
   .landmarks-list { grid-template-columns: 1fr; }
   .landmarks-list .landmark-card:first-child { grid-column: auto; display: block; }
   .landmarks-list .landmark-card:first-child .landmark-image { height: 420px; }
-  .festival-calendar { grid-template-columns: 1fr; }
-  .festival-card:nth-child(even) { border-right: 1px solid var(--line); }
+  .festival-calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .festival-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .etiquette, .visit-grid, .inquiry { grid-template-columns: 1fr; }
   .site-footer { grid-template-columns: 1fr; gap: 16px; text-align: center; }
   .site-footer > p, .site-footer .copyright { justify-self: center; }
@@ -395,7 +420,10 @@ img { display: block; width: 100%; }
   .page-header { min-height: 390px; padding: 140px 6% 50px; }
   .page-header h1 { font-size: 52px; }
   .landmarks-list, .festival-calendar { padding: 50px 6%; }
-  .festival-card { grid-template-columns: 44px 1fr; padding: 28px 20px; }
+  .festival-calendar { grid-template-columns: 1fr; }
+  .festival-card:last-child:nth-child(odd) { grid-column: auto; }
+  .festival-card-image { height: 200px; }
+  .festival-card-copy { padding: 24px; }
   .etiquette { margin: 20px 6% 70px; padding: 40px 24px; }
   .visit-grid, .inquiry { padding: 70px 6%; }
   .visit-facts dl div { grid-template-columns: 100px 1fr; }

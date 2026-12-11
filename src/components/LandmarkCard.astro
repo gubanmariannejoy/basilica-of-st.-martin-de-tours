@@ -1,10 +1,29 @@
 ---
-const { landmark, index } = Astro.props;
+interface LandmarkCardProps {
+  landmark: {
+    name: string;
+    eyebrow: string;
+    location: string;
+    description: string;
+    image: string;
+    sourceUrl?: string;
+    gallery?: { src: string; alt: string; label: string }[];
+  };
+  index: number;
+}
+
+const { landmark, index } = Astro.props as LandmarkCardProps;
 ---
 
 <article class="landmark-card reveal">
-  <div class="landmark-image">
-    <img src={landmark.image} alt={landmark.name} loading="lazy" />
+  <div class:list={['landmark-image', { 'has-gallery': landmark.gallery?.length }]}>
+    <img class="landmark-image-main" src={landmark.image} alt={landmark.name} loading="lazy" />
+    {landmark.gallery?.map((image) => (
+      <figure class="landmark-image-extra">
+        <img src={image.src} alt={image.alt} loading="lazy" />
+        <figcaption>{image.label}</figcaption>
+      </figure>
+    ))}
     <span class="landmark-number">0{index + 1}</span>
   </div>
   <div class="landmark-copy">
