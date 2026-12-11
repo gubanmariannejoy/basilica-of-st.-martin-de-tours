@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+---
+
+<BaseLayout title="Plan Your Visit | Pasubat">
+  <PageHeader
+    eyebrow="Visitor Guide & Tourism Desk"
+    title="Make time for Taal."
+    intro="Everything you need to plan a thoughtful and memorable journey to the heritage town."
+  />
+
+  <section class="visit-grid">
+    <aside class="visit-facts reveal">
+      <h2>Before you arrive</h2>
+      <dl>
+        <div><dt>Best time</dt><dd>November to May</dd></div>
+        <div><dt>Getting there</dt><dd>Via Batangas City or Lemery</dd></div>
+        <div><dt>Tourism desk</dt><dd>Municipal Hall · 8 AM–5 PM</dd></div>
+        <div><dt>Suggested stay</dt><dd>1–2 days</dd></div>
+      </dl>
+    </aside>
+    <div class="visit-intro reveal">
+      <p class="eyebrow">A Living Heritage Town</p>
+      <h2>Come slowly. Stay curious.</h2>
+      <p>Taal is best discovered on foot. Leave room for ancestral homes, the basilica, small museums, local kitchens, and chance encounters along the way.</p>
+    </div>
+  </section>
+
+  <section class="inquiry">
+    <div class="inquiry-heading reveal">
+      <p class="eyebrow">Tourism Inquiry</p>
+      <h2>Ask a local.<br />Plan with confidence.</h2>
+    </div>
+    <ContactForm />
+  </section>
+</BaseLayout>

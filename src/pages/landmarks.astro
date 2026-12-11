@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks } from '../data/content';
+---
+
+<BaseLayout title="Landmarks of Taal | Pasubat">
+  <PageHeader
+    eyebrow="Heritage & Landmarks"
+    title="Built by faith. Kept alive by memory."
+    intro="Explore Taal’s treasured landmarks, ancestral homes, and places that preserve the town’s remarkable identity."
+  />
+  <section class="landmarks-list">
+    {landmarks.map((landmark, index) => (
+      <LandmarkCard landmark={landmark} index={index} />
+    ))}
+  </section>
+</BaseLayout>

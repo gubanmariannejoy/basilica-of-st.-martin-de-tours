@@ -1,16 +1,54 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import LandmarkCard from '../components/LandmarkCard.astro';
+import { landmarks, festivals } from '../data/content';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="Taal, Batangas | Pasubat Cultural Guide">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <p class="eyebrow light">Taal, Batangas · Philippines</p>
+      <h1>Heritage in<br /><em>every stone.</em></h1>
+      <p class="hero-lead">Discover a living town shaped by faith, craft, history, and the warm spirit of Batangas.</p>
+      <a class="button button-light" href="/landmarks">Explore Taal <span>↓</span></a>
+    </div>
+    <div class="hero-index"><span>01</span><span>/ 04</span></div>
+  </section>
+
+  <section class="overview" id="overview">
+    <Section eyebrow="The Destination" title="A town where the past remains present">
+      <div class="overview-copy">
+        <p>Taal is a place of ancestral houses, sacred landmarks, and traditions passed from one generation to the next.</p>
+        <p>Walk beneath centuries-old facades, meet skilled local makers, and experience the stories that continue to define Batangas.</p>
+      </div>
+    </Section>
+  </section>
+
+  <section class="featured">
+    <div class="featured-heading reveal">
+      <p class="eyebrow">Featured Highlights</p>
+      <h2>Stories worth<br />stepping into</h2>
+      <a class="text-link" href="/landmarks">View all landmarks <span>→</span></a>
+    </div>
+    <div class="featured-grid">
+      {landmarks.slice(0, 3).map((landmark, index) => (
+        <LandmarkCard landmark={landmark} index={index} />
+      ))}
+    </div>
+  </section>
+
+  <section class="festival-preview">
+    <div class="festival-preview-copy reveal">
+      <p class="eyebrow light">Culture & Celebration</p>
+      <h2>Feel Taal<br />come alive.</h2>
+      <p>From El Pasubat to the Feast of St. Martin, each celebration carries the rhythm, color, and hospitality of the town.</p>
+      <a class="button button-light" href="/festivals">Explore festivals <span>→</span></a>
+    </div>
+    <div class="festival-preview-card reveal">
+      <span>{festivals[0].month}</span>
+      <h3>{festivals[0].name}</h3>
+    </div>
+  </section>
+</BaseLayout>

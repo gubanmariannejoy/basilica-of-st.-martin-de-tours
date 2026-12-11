@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import FestivalCard from '../components/FestivalCard.astro';
+import { festivals } from '../data/content';
+---
+
+<BaseLayout title="Festivals of Taal | Pasubat">
+  <PageHeader
+    eyebrow="Festivals & Cultural Calendar"
+    title="Tradition in full color."
+    intro="Plan around Taal’s annual celebrations, parades, pilgrimages, and community traditions."
+  />
+  <section class="festival-calendar">
+    {festivals.map((festival, index) => (
+      <FestivalCard festival={festival} index={index} />
+    ))}
+  </section>
+  <section class="etiquette reveal">
+    <div>
+      <p class="eyebrow">Visitor Etiquette</p>
+      <h2>Travel with care.</h2>
+    </div>
+    <ol>
+      <li>Dress respectfully for churches and heritage interiors.</li>
+      <li>Ask permission before photographing people or private spaces.</li>
+      <li>Support local artisans and preserve every historic site.</li>
+    </ol>
+  </section>
+</BaseLayout>

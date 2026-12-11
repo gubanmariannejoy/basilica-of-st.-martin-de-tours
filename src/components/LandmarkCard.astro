@@ -1,0 +1,26 @@
+---
+const { landmark, index } = Astro.props;
+---
+
+<article class="landmark-card reveal">
+  <div class="landmark-image">
+    <img src={landmark.image} alt={landmark.name} loading="lazy" />
+    <span class="landmark-number">0{index + 1}</span>
+  </div>
+  <div class="landmark-copy">
+    <p class="eyebrow">{landmark.eyebrow}</p>
+    <h2>{landmark.name}</h2>
+    <p>{landmark.description}</p>
+    <span class="location">⌖ {landmark.location}</span>
+    {landmark.sourceUrl && (
+      <a
+        class="text-link landmark-source"
+        href={landmark.sourceUrl}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Read article <span>↗</span>
+      </a>
+    )}
+  </div>
+</article>

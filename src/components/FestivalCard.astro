@@ -1,0 +1,10 @@
+---
+const { festival, index } = Astro.props;
+---
+
+<article class="festival-card reveal">
+  <span class="festival-index">0{index + 1}</span>
+  <p class="festival-month">{festival.month}</p>
+  <h2>{festival.name}</h2>
+  <p>{festival.description}</p>
+</article>

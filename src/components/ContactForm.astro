@@ -1,0 +1,26 @@
+<form class="contact-form" action="#" method="post">
+  <div class="form-grid">
+    <label>
+      <span>Name</span>
+      <input type="text" name="name" placeholder="Your name" required />
+    </label>
+    <label>
+      <span>Email</span>
+      <input type="email" name="email" placeholder="you@example.com" required />
+    </label>
+  </div>
+  <label>
+    <span>Subject</span>
+    <select name="subject">
+      <option>Visitor information</option>
+      <option>Accessibility</option>
+      <option>Festival schedule</option>
+      <option>Local guide</option>
+    </select>
+  </label>
+  <label>
+    <span>Message</span>
+    <textarea name="message" rows="5" placeholder="How can we help?" required></textarea>
+  </label>
+  <button type="submit" class="button button-dark">Send inquiry <span>↗</span></button>
+</form>
