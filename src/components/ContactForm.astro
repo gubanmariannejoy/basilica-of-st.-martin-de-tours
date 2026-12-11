@@ -1,26 +1,28 @@
-<form class="contact-form" action="#" method="post">
+<form action="/api/contact" method="POST" class="contact-form">
   <div class="form-grid">
-    <label>
+    <label for="name">
       <span>Name</span>
-      <input type="text" name="name" placeholder="Your name" required />
+      <input type="text" id="name" name="name" placeholder="Your name" required maxlength="100" />
     </label>
-    <label>
+    <label for="email">
       <span>Email</span>
-      <input type="email" name="email" placeholder="you@example.com" required />
+      <input type="email" id="email" name="email" placeholder="you@example.com" required maxlength="254" />
     </label>
   </div>
-  <label>
-    <span>Subject</span>
-    <select name="subject">
-      <option>Visitor information</option>
-      <option>Accessibility</option>
-      <option>Festival schedule</option>
-      <option>Local guide</option>
-    </select>
-  </label>
-  <label>
+  <div class="contact-honeypot" aria-hidden="true">
+    <label for="website">Leave this field empty</label>
+    <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+  <label for="message">
     <span>Message</span>
-    <textarea name="message" rows="5" placeholder="How can we help?" required></textarea>
+    <textarea
+      id="message"
+      name="message"
+      rows="5"
+      placeholder="How can we help?"
+      required
+      maxlength="2000"
+    ></textarea>
   </label>
   <button type="submit" class="button button-dark">Send inquiry <span>↗</span></button>
 </form>

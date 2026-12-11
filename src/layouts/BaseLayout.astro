@@ -22,38 +22,7 @@ const { title = 'Taal, Batangas | Pasubat', description = 'Explore the culture, 
     </main>
     <Footer />
     <script>
-      import { gsap } from 'gsap';
-      import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-      gsap.registerPlugin(ScrollTrigger);
-
-      gsap.utils.toArray<Element>('.reveal').forEach((element) => {
-        gsap.from(element, {
-          y: 35,
-          opacity: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: element,
-            start: 'top 88%',
-            once: true,
-          },
-        });
-      });
-
-      gsap.utils.toArray<Element>('.scrub-reveal').forEach((element) => {
-        gsap.from(element, {
-          y: 40,
-          opacity: 0,
-          duration: 1,
-          scrollTrigger: {
-            trigger: element,
-            start: 'top 92%',
-            end: 'top 55%',
-            scrub: 1,
-          },
-        });
-      });
+      import '../script/animation.js';
     </script>
   </body>
 </html>

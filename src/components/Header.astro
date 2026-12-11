@@ -1,4 +1,6 @@
 ---
+import LogoMark from './LogoMark.astro';
+
 const links = [
   { href: '/', label: 'Home' },
   { href: '/landmarks', label: 'Landmarks' },
@@ -10,7 +12,7 @@ const currentPath = Astro.url.pathname;
 
 <header class="site-header">
   <a class="brand" href="/" aria-label="Taal heritage guide home">
-    <span class="brand-mark">P</span>
+    <LogoMark />
     <span>
       <strong>TAAL</strong>
       <small>HERITAGE GUIDE</small>

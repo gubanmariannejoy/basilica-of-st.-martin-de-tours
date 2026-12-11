@@ -9,7 +9,7 @@ import { landmarks, festivals } from '../data/content';
   <section class="hero">
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="hero-content">
-      <p class="eyebrow light">Taal, Batangas · Philippines</p>
+      <p class="eyebrow light hero-location">Taal, Batangas · Philippines</p>
       <h1>Heritage in<br /><em>every stone.</em></h1>
       <p class="hero-lead">Discover a living town shaped by faith, craft, history, and the warm spirit of Batangas.</p>
       <a class="button button-light" href="/landmarks">Explore Taal <span>↓</span></a>
@@ -46,7 +46,10 @@ import { landmarks, festivals } from '../data/content';
       <p>From El Pasubat to the Feast of St. Martin, each celebration carries the rhythm, color, and hospitality of the town.</p>
       <a class="button button-light" href="/festivals">Explore festivals <span>→</span></a>
     </div>
-    <div class="festival-preview-card reveal">
+    <div
+      class="festival-preview-card reveal"
+      style={`--festival-image: url("${festivals[0].image}")`}
+    >
       <span>{festivals[0].month}</span>
       <h3>{festivals[0].name}</h3>
     </div>

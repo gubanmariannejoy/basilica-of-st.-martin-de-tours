@@ -35,23 +35,15 @@ export const festivals = [
     month: 'April',
     description:
       'A joyful celebration of Taal’s products and traditions, with colorful parades and displays of local crafts.',
+    image: '/elpasubat-festival.jpg',
+    imageSource:
+      'https://news.taal.gov.ph/wp-content/uploads/2013/02/elpasubat-festival.jpg',
   },
   {
     name: 'Feast of St. Martin',
     month: 'November',
     description:
       'The town honors its patron saint through devotion, processions, music, and communal gatherings.',
-  },
-  {
-    name: 'Pahiyas & Harvest Traditions',
-    month: 'May',
-    description:
-      'Seasonal festivities inspired by thanksgiving, farm abundance, and the vibrant culture of Batangas.',
-  },
-  {
-    name: 'Taal Heritage Week',
-    month: 'May',
-    description:
-      'A week devoted to heritage walks, local stories, crafts, food, and preservation of ancestral places.',
+    image: '/feast-of-st-martin.png',
   },
 ];
